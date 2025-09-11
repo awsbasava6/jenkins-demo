@@ -1,0 +1,23 @@
+---
+- name: Deploy web files and manage service
+  hosts: target
+  become: yes  # use sudo
+  vars:
+    - app: merecat
+
+
+  tasks:
+   - name: place custom HTML file
+     copy:
+      src: "./index.html"              # local directory with HTML/code
+      dest: "/var/www/index.html"
+      owner: ubuntu
+      group: ubuntu
+      mode: '0644'      # target directory
+
+   - name: Ensure the service is started and enabled
+     become: true
+     service:
+        name: "merecat"
+        state: restarted
+        enabled: yes

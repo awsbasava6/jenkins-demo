@@ -1,6 +1,6 @@
 ---
 - name: Deploy web files and manage service
-  hosts: target
+  hosts: all
   become: yes  # use sudo
   vars:
     - app: merecat
